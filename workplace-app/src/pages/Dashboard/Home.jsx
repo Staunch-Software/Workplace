@@ -64,6 +64,14 @@ const Home = ({ searchQuery = '' }) => {
 
   useEffect(() => { document.title = 'Workplace'; }, []);
 
+  // Re-render periodically so "Recently opened" timestamps (e.g. "just now",
+  // "5m ago") stay current without requiring a manual page refresh.
+  const [, setClockTick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setClockTick(t => t + 1), 30000);
+    return () => clearInterval(id);
+  }, []);
+
   const handleSaveJobTitle = async () => {
     if (!jobTitleInput.trim()) return;
     setSavingJobTitle(true);
